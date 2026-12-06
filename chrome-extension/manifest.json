@@ -1,0 +1,58 @@
+{
+  "manifest_version": 3,
+  "name": "星枢 GEO 一键同步助手",
+  "version": "1.0.0",
+  "description": "将星枢 GEO 生成的知乎、微信公众号、百家号、小红书、搜狐号等外发文章一键带排版填入平台草稿箱（人工确认发布，零封号风险）。",
+  "permissions": ["storage", "tabs"],
+  "host_permissions": [
+    "http://localhost:3000/*",
+    "http://127.0.0.1:3000/*",
+    "https://zhuanlan.zhihu.com/*",
+    "https://www.zhihu.com/*",
+    "https://mp.weixin.qq.com/*",
+    "https://baijiahao.baidu.com/*",
+    "https://creator.xiaohongshu.com/*",
+    "https://mp.sohu.com/*",
+    "https://www.reddit.com/*"
+  ],
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "星枢 GEO 一键同步助手",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "http://localhost:3000/*",
+        "http://127.0.0.1:3000/*"
+      ],
+      "js": ["bridge.js"],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "https://zhuanlan.zhihu.com/*",
+        "https://www.zhihu.com/*",
+        "https://mp.weixin.qq.com/*",
+        "https://baijiahao.baidu.com/*",
+        "https://creator.xiaohongshu.com/*",
+        "https://mp.sohu.com/*",
+        "https://www.reddit.com/*"
+      ],
+      "js": ["injector.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}
